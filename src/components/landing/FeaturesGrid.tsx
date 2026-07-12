@@ -1,49 +1,46 @@
-import { Column, Heading, Row, Text } from "@once-ui-system/core";
+import { Column, Heading, Text } from "@once-ui-system/core";
 import { landing } from "@/resources";
 import { ScrollReveal } from "./ScrollReveal";
 
 const List = ({
   label,
   items,
-  marker,
+  filled,
 }: {
   label: string;
   items: string[];
-  marker: string;
+  filled: boolean;
 }) => (
-  <Column flex={1} gap="24">
-    <Text
-      onBackground="neutral-weak"
-      className="streaktap-eyebrow"
-    >
-      {label}
-    </Text>
-    <Column as="ul" gap="16" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+  <>
+    <div className="streaktap-features-head">
+      <Text
+        onBackground={filled ? "neutral-strong" : "neutral-weak"}
+        className="streaktap-eyebrow"
+      >
+        {label}
+      </Text>
+      <Text onBackground="neutral-weak" className="streaktap-eyebrow">
+        {String(items.length).padStart(2, "0")}
+      </Text>
+    </div>
+    <ul className="streaktap-features-list">
       {items.map((item) => (
-        <Row
-          as="li"
-          key={item}
-          gap="12"
-          vertical="start"
-          className="streaktap-body-copy"
-        >
+        <li key={item} className="streaktap-features-row">
+          <span
+            className={`streaktap-features-dot${filled ? " streaktap-features-dot--filled" : ""}`}
+            aria-hidden="true"
+          />
           <Text
-            onBackground="neutral-weak"
-            style={{
-              minWidth: "12px",
-              fontVariantNumeric: "tabular-nums",
-              userSelect: "none",
-            }}
+            variant="body-default-m"
+            onBackground={filled ? "neutral-strong" : "neutral-weak"}
+            className="streaktap-body-copy"
           >
-            {marker}
-          </Text>
-          <Text variant="body-default-m" onBackground="neutral-strong">
             {item}
           </Text>
-        </Row>
+        </li>
       ))}
-    </Column>
-  </Column>
+    </ul>
+  </>
 );
 
 export const FeaturesGrid = () => {
@@ -54,14 +51,18 @@ export const FeaturesGrid = () => {
           What it does. And what it doesn't.
         </Heading>
       </ScrollReveal>
-      <Row fillWidth gap="80" s={{ direction: "column", gap: "48" }}>
-        <ScrollReveal translateY={12} style={{ flex: 1 }}>
-          <List label="Does" items={landing.features.does} marker="+" />
+      <div className="streaktap-features">
+        <ScrollReveal translateY={12}>
+          <div className="streaktap-features-card">
+            <List label="Does" items={landing.features.does} filled />
+          </div>
         </ScrollReveal>
-        <ScrollReveal translateY={12} delay={0.08} style={{ flex: 1 }}>
-          <List label="Doesn't" items={landing.features.doesnt} marker="—" />
+        <ScrollReveal translateY={12} delay={0.08}>
+          <div className="streaktap-features-plain">
+            <List label="Doesn't" items={landing.features.doesnt} filled={false} />
+          </div>
         </ScrollReveal>
-      </Row>
+      </div>
     </Column>
   );
 };

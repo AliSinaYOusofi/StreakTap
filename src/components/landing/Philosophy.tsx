@@ -10,19 +10,30 @@ export const Philosophy = () => {
           Built on four principles.
         </Heading>
       </ScrollReveal>
-      <Column gap="24">
-        {landing.principles.map((line, index) => (
-          <ScrollReveal key={line} translateY={10} delay={index * 0.08}>
-            <Heading
-              as="p"
-              variant="heading-strong-xl"
-              onBackground="neutral-strong"
-            >
-              {line}
-            </Heading>
-          </ScrollReveal>
-        ))}
+
+      <Column fillWidth className="streaktap-principles">
+        {landing.principles.map((line, index) => {
+          const [lead, trade] = line.split(" over ");
+          return (
+            <ScrollReveal key={line} translateY={10} delay={index * 0.08}>
+              <div className="streaktap-principle">
+                <Text onBackground="neutral-weak" className="streaktap-eyebrow">
+                  {String(index + 1).padStart(2, "0")}
+                </Text>
+                <Heading
+                  as="p"
+                  onBackground="neutral-strong"
+                  className="streaktap-principle-text"
+                >
+                  {lead}
+                  <span className="streaktap-principle-trade"> over {trade}</span>
+                </Heading>
+              </div>
+            </ScrollReveal>
+          );
+        })}
       </Column>
+
       <ScrollReveal translateY={8}>
         <Text
           onBackground="neutral-weak"

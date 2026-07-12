@@ -5,6 +5,7 @@ import {
   Steps,
   FeaturesGrid,
   Widgets,
+  YearView,
   Philosophy,
   FAQ,
   FinalCTA,
@@ -82,6 +83,17 @@ export default function Home() {
         paddingX="24"
         className="streaktap-section"
       >
+        <Column fillWidth className="streaktap-wide">
+          <YearView />
+        </Column>
+      </Column>
+
+      <Column
+        fillWidth
+        horizontal="center"
+        paddingX="24"
+        className="streaktap-section"
+      >
         <Column fillWidth className="streaktap-prose">
           <Philosophy />
         </Column>
@@ -93,7 +105,7 @@ export default function Home() {
         paddingX="24"
         className="streaktap-section"
       >
-        <Column fillWidth className="streaktap-prose">
+        <Column fillWidth className="streaktap-wide">
           <FAQ />
         </Column>
       </Column>

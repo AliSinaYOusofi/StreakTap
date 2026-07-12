@@ -5,41 +5,50 @@ import { AppStoreBadge } from "./AppStoreBadge";
 
 export const Hero = () => {
   return (
-    <Row
-      fillWidth
-      gap="64"
-      vertical="center"
-      paddingY="80"
-      s={{ direction: "column", gap: "48" }}
-    >
-      <Column flex={1} gap="32" maxWidth={36}>
-        <RevealFx translateY="4" speed="fast">
-          <Text onBackground="neutral-weak" className="streaktap-eyebrow">
-            {landing.eyebrow}
-          </Text>
+    <Column fillWidth horizontal="center" paddingTop="80" className="streaktap-hero">
+      <div className="streaktap-hero-dots" aria-hidden="true" />
+
+      <Column
+        fillWidth
+        horizontal="center"
+        gap="24"
+        style={{ position: "relative", textAlign: "center" }}
+      >
+        <RevealFx translateY="4" speed="fast" horizontal="center">
+          <span className="streaktap-hero-badge">
+            <span className="streaktap-hero-badge-dot" aria-hidden="true" />
+            <Text onBackground="neutral-weak" className="streaktap-eyebrow">
+              {landing.eyebrow}
+            </Text>
+          </span>
         </RevealFx>
-        <RevealFx translateY="8" delay={0.05}>
+
+        <RevealFx translateY="8" delay={0.05} horizontal="center">
           <Heading
             as="h1"
             wrap="balance"
             className="streaktap-display"
             onBackground="neutral-strong"
+            style={{ maxWidth: "16ch" }}
           >
             {home.headline}
           </Heading>
         </RevealFx>
-        <RevealFx translateY="8" delay={0.15}>
+
+        <RevealFx translateY="8" delay={0.15} horizontal="center">
           <Text
             onBackground="neutral-weak"
             wrap="balance"
             variant="body-default-xl"
             className="streaktap-body-copy"
+            style={{ maxWidth: "34rem" }}
           >
             {home.subline}
           </Text>
         </RevealFx>
-        <RevealFx translateY="8" delay={0.25}>
-          <Row gap="24" vertical="center" s={{ direction: "column", horizontal: "start" }}>
+
+        <RevealFx translateY="8" delay={0.25} horizontal="center" paddingTop="16">
+          <Row gap="24" vertical="center" horizontal="center" wrap>
             <AppStoreBadge />
             <SmartLink href="#how-it-works" className="streaktap-tap">
               <Text variant="body-default-m" onBackground="neutral-weak">
@@ -50,24 +59,19 @@ export const Hero = () => {
         </RevealFx>
       </Column>
 
-      <Column flex={1} horizontal="center">
-        <RevealFx translateY="12" delay={0.2}>
-          <div style={{ maxWidth: "400px", width: "100%", maxHeight: "780px" }}>
-            <Image
-              src={landing.heroImage}
-              alt="StreakTap home screen showing a list of daily habits with streak counts"
-              width={2546}
-              height={1620}
-              priority
-              style={{
-                width: "100%",
-                height: "100%",
-                display: "block",
-              }}
-            />
-          </div>
-        </RevealFx>
-      </Column>
-    </Row>
+      <RevealFx translateY="16" delay={0.35} horizontal="center">
+        <div className="streaktap-hero-phone">
+          <div className="streaktap-hero-glow" aria-hidden="true" />
+          <Image
+            src={landing.heroImage}
+            alt="StreakTap home screen showing habit cards with streak counts and a year of daily dots"
+            width={1350}
+            height={2760}
+            priority
+            sizes="(max-width: 640px) 84vw, 400px"
+          />
+        </div>
+      </RevealFx>
+    </Column>
   );
 };

@@ -5,6 +5,7 @@ export { Hero } from "./Hero";
 export { Steps } from "./Steps";
 export { FeaturesGrid } from "./FeaturesGrid";
 export { Widgets } from "./Widgets";
+export { YearView } from "./YearView";
 export { Philosophy } from "./Philosophy";
 export { FAQ } from "./FAQ";
 export { FinalCTA } from "./FinalCTA";
