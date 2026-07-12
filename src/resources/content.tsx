@@ -69,13 +69,23 @@ const landing = {
         image: "/images/widget-3.png",
         caption: "Large widget — full list with streak counts",
       },
+    ],
+  },
+
+  yearView: {
+    heading: "A year, at a glance.",
+    subline:
+      "See every habit's whole year in one screen — switch between a month view and a dot view.",
+    items: [
       {
-        image: "/images/widget-4.png",
-        caption: "Lock screen widget — a single habit, always visible",
+        image: "/images/a-habits-full-year-view-by-month.png",
+        label: "Month view",
+        caption: "Month view — a full year, grouped by month",
       },
       {
-        image: "/images/widget-5.png",
-        caption: "Lock screen widget — streak count only",
+        image: "/images/habits-full-year-dot-view.png",
+        label: "Dot view",
+        caption: "Dot view — one dot per day, all year",
       },
     ],
   },

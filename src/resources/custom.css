@@ -84,6 +84,621 @@
   line-height: 1.6;
 }
 
+/* Hero — centered layout with a cropped, fading phone mock. */
+.streaktap-hero {
+  position: relative;
+}
+
+/* Dot-grid backdrop echoing the app's year-of-dots UI. Fades out radially
+   so it never competes with the headline. */
+.streaktap-hero-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--neutral-alpha-medium) 1px, transparent 1.5px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 65% 55% at 50% 40%, black, transparent 70%);
+  mask-image: radial-gradient(ellipse 65% 55% at 50% 40%, black, transparent 70%);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.streaktap-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--neutral-alpha-medium);
+  background: var(--neutral-alpha-weak);
+  backdrop-filter: blur(8px);
+}
+
+.streaktap-hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--neutral-on-background-weak);
+  animation: streaktap-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes streaktap-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Crop the tall phone screenshot to its top portion and dissolve the
+   bottom edge, so the hero stays short and the phone melts into the page. */
+.streaktap-hero-phone {
+  position: relative;
+  width: min(400px, 84vw);
+  aspect-ratio: 20 / 23;
+  margin-top: clamp(48px, 7vw, 88px);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
+}
+
+.streaktap-hero-phone img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: block;
+  z-index: 1;
+}
+
+.streaktap-hero-glow {
+  position: absolute;
+  top: -12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 170%;
+  height: 100%;
+  background: radial-gradient(ellipse 50% 50% at 50% 40%, var(--neutral-alpha-weak), transparent 70%);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaktap-hero-badge-dot {
+    animation: none;
+  }
+}
+
+/* Year view — bordered showcase panel; phones tilt toward each other and
+   sink into the panel's bottom edge instead of floating in empty space. */
+.streaktap-yearview {
+  position: relative;
+  border: 1px solid var(--neutral-alpha-medium);
+  border-radius: 40px;
+  background: var(--neutral-alpha-weak);
+  overflow: hidden;
+  padding: clamp(48px, 7vw, 88px) clamp(24px, 5vw, 64px) 0;
+}
+
+.streaktap-yearview-dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--neutral-alpha-medium) 1px, transparent 1.5px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, black, transparent 75%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, black, transparent 75%);
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.streaktap-yearview-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--neutral-alpha-medium);
+  background: var(--page-background);
+}
+
+/* Crop the tall screenshots so the legend row dissolves into the panel edge;
+   the pill labels above each phone carry that information instead. */
+.streaktap-yearview-phone {
+  position: relative;
+  width: min(280px, 74vw);
+  aspect-ratio: 27 / 47;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  transition: transform 400ms ease;
+}
+
+.streaktap-yearview-phone img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.streaktap-yearview-phone--left {
+  transform: rotate(-2.5deg);
+}
+
+.streaktap-yearview-phone--right {
+  transform: rotate(2.5deg);
+}
+
+.streaktap-yearview-phone--left:hover,
+.streaktap-yearview-phone--right:hover {
+  transform: rotate(0deg) translateY(-10px);
+}
+
+/* Stagger the second phone on wide screens only — stacked mobile layout
+   should stay flush. */
+@media (min-width: 769px) {
+  .streaktap-yearview-figure--offset {
+    margin-top: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaktap-yearview-phone {
+    transition: none;
+  }
+}
+
+/* Widgets — three phones fanned like a deck of cards: the center one straight
+   and forward, the outer two tilted, lower, and tucked slightly behind it. */
+.streaktap-widgets-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.streaktap-widgets-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(900px, 100%);
+  height: 100%;
+  background: radial-gradient(ellipse 55% 45% at 50% 35%, var(--neutral-alpha-weak), transparent 70%);
+  pointer-events: none;
+}
+
+.streaktap-widgets-slot {
+  position: relative;
+}
+
+.streaktap-widgets-slot--0 {
+  z-index: 1;
+  margin-top: 64px;
+  margin-right: -36px;
+}
+
+.streaktap-widgets-slot--1 {
+  z-index: 2;
+}
+
+.streaktap-widgets-slot--2 {
+  z-index: 1;
+  margin-top: 64px;
+  margin-left: -36px;
+}
+
+/* Rotation lives on an inner frame so it doesn't fight ScrollReveal's
+   translateY transform on the slot wrapper. */
+.streaktap-widgets-frame {
+  width: 300px;
+  aspect-ratio: 27 / 48;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, black 74%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 74%, transparent 100%);
+  transition: transform 400ms ease;
+}
+
+.streaktap-widgets-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.streaktap-widgets-slot--0 .streaktap-widgets-frame {
+  width: 264px;
+  transform: rotate(-5deg);
+}
+
+.streaktap-widgets-slot--2 .streaktap-widgets-frame {
+  width: 264px;
+  transform: rotate(5deg);
+}
+
+.streaktap-widgets-frame:hover {
+  transform: rotate(0deg) translateY(-10px);
+}
+
+@media (max-width: 768px) {
+  .streaktap-widgets-stage {
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .streaktap-widgets-slot--0,
+  .streaktap-widgets-slot--2 {
+    margin: 0;
+  }
+
+  .streaktap-widgets-frame,
+  .streaktap-widgets-slot--0 .streaktap-widgets-frame,
+  .streaktap-widgets-slot--2 .streaktap-widgets-frame {
+    width: min(300px, 78vw);
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaktap-widgets-frame {
+    transition: none;
+  }
+}
+
+/* Philosophy — editorial ledger: hairline-divided rows where the chosen value
+   reads strong and the rejected one sits dimmed until hovered. */
+.streaktap-principle {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  width: 100%;
+  padding: 28px 0;
+  border-top: 1px solid var(--neutral-alpha-medium);
+  transition: padding-left 300ms ease;
+}
+
+.streaktap-principles > *:last-child .streaktap-principle {
+  border-bottom: 1px solid var(--neutral-alpha-medium);
+}
+
+.streaktap-principle:hover {
+  padding-left: 12px;
+}
+
+.streaktap-principle .streaktap-eyebrow {
+  min-width: 2.5em;
+}
+
+.streaktap-principle-text {
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.streaktap-principle-trade {
+  color: var(--neutral-on-background-weak);
+  transition: color 300ms ease;
+}
+
+.streaktap-principle:hover .streaktap-principle-trade {
+  color: var(--neutral-on-background-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaktap-principle,
+  .streaktap-principle-trade {
+    transition: none;
+  }
+}
+
+/* Features — the "Does" list lives in an elevated card with filled dots
+   (a completed day); the "Doesn't" list sits beside it unboxed with hollow
+   dots and muted text. The contrast carries the message. */
+.streaktap-features {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  width: 100%;
+}
+
+.streaktap-features-card {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  border: 1px solid var(--neutral-alpha-medium);
+  border-radius: 32px;
+  background: var(--neutral-alpha-weak);
+  padding: clamp(28px, 4vw, 48px);
+}
+
+/* Faint dot-grid in the card's corner, echoing the hero backdrop. */
+.streaktap-features-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(var(--neutral-alpha-medium) 1px, transparent 1.5px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 100% 0%, black, transparent 70%);
+  mask-image: radial-gradient(ellipse 70% 60% at 100% 0%, black, transparent 70%);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.streaktap-features-plain {
+  position: relative;
+  width: 100%;
+  padding: clamp(28px, 4vw, 48px) 0;
+}
+
+.streaktap-features-head {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--neutral-alpha-medium);
+}
+
+.streaktap-features-list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.streaktap-features-row {
+  display: grid;
+  grid-template-columns: 10px 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 16px 0;
+}
+
+.streaktap-features-row + .streaktap-features-row {
+  border-top: 1px solid var(--neutral-alpha-weak);
+}
+
+.streaktap-features-dot {
+  width: 10px;
+  height: 10px;
+  margin-top: 7px;
+  border-radius: 50%;
+  border: 1px solid var(--neutral-on-background-weak);
+}
+
+.streaktap-features-dot--filled {
+  background: var(--neutral-on-background-strong);
+  border-color: var(--neutral-on-background-strong);
+}
+
+/* Sink the unboxed list slightly so the card reads as the lead voice. */
+@media (min-width: 769px) {
+  .streaktap-features-plain {
+    margin-top: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .streaktap-features {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .streaktap-features-plain {
+    padding: clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px) 0;
+  }
+}
+
+/* FAQ — editorial split: sticky intro on the left, a numbered ledger of
+   questions on the right. Opening a question fills its dot, echoing the
+   app's tap-a-dot interaction. */
+.streaktap-faq {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(48px, 6vw, 96px);
+  width: 100%;
+}
+
+/* ScrollReveal renders a stretching flex wrapper; anchor the intro to the
+   top of the cell so position: sticky has room to travel. */
+.streaktap-faq-side {
+  align-items: flex-start;
+}
+
+.streaktap-faq-intro {
+  position: sticky;
+  top: clamp(96px, 14vh, 140px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+/* One dot per question — the open one fills, like a completed day. */
+.streaktap-faq-dots {
+  display: flex;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.streaktap-faq-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--neutral-on-background-weak);
+  background: transparent;
+  cursor: pointer;
+  transition: background 300ms ease, border-color 300ms ease, transform 300ms ease;
+}
+
+.streaktap-faq-dot:hover {
+  transform: scale(1.25);
+}
+
+.streaktap-faq-dot.is-active {
+  background: var(--neutral-on-background-strong);
+  border-color: var(--neutral-on-background-strong);
+  transform: scale(1.25);
+}
+
+.streaktap-faq-item {
+  width: 100%;
+  border-bottom: 1px solid var(--neutral-alpha-medium);
+}
+
+.streaktap-faq-list > *:first-child .streaktap-faq-item {
+  border-top: 1px solid var(--neutral-alpha-medium);
+}
+
+.streaktap-faq-trigger {
+  display: grid;
+  grid-template-columns: 32px 1fr 12px;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  width: 100%;
+  padding: clamp(20px, 3vw, 28px) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.streaktap-faq-trigger:focus-visible {
+  outline: 2px solid var(--neutral-on-background-strong);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.streaktap-faq-index {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  color: var(--neutral-on-background-weak);
+  transition: color 300ms ease;
+}
+
+.streaktap-faq-item.is-open .streaktap-faq-index {
+  color: var(--neutral-on-background-strong);
+}
+
+.streaktap-faq-question {
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--neutral-on-background-strong);
+  transition: transform 300ms ease;
+}
+
+.streaktap-faq-trigger:hover .streaktap-faq-question {
+  transform: translateX(6px);
+}
+
+/* Marker dot mirrors the intro strip: outlined when closed, filled when
+   open, with a one-shot tap ripple on opening. */
+.streaktap-faq-marker {
+  position: relative;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--neutral-on-background-weak);
+  transition: background 300ms ease, border-color 300ms ease, transform 300ms ease;
+}
+
+.streaktap-faq-item.is-open .streaktap-faq-marker {
+  background: var(--neutral-on-background-strong);
+  border-color: var(--neutral-on-background-strong);
+  transform: scale(1.1);
+}
+
+.streaktap-faq-marker::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 1px solid var(--neutral-on-background-weak);
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.streaktap-faq-item.is-open .streaktap-faq-marker::after {
+  animation: streaktap-faq-tap 500ms ease-out;
+}
+
+@keyframes streaktap-faq-tap {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+
+/* Height animation via grid-template-rows so the answer measures itself. */
+.streaktap-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 420ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.streaktap-faq-item.is-open .streaktap-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.streaktap-faq-panel-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Indent matches the trigger's index column (32px) + its gap. */
+.streaktap-faq-answer {
+  padding: 0 44px clamp(24px, 3vw, 32px) calc(32px + clamp(16px, 3vw, 32px));
+  max-width: 560px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+.streaktap-faq-item.is-open .streaktap-faq-answer {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 120ms;
+}
+
+@media (max-width: 768px) {
+  .streaktap-faq {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+
+  .streaktap-faq-intro {
+    position: static;
+  }
+
+  .streaktap-faq-answer {
+    padding-right: 0;
+    padding-left: calc(32px + clamp(16px, 3vw, 32px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaktap-faq-dot,
+  .streaktap-faq-index,
+  .streaktap-faq-question,
+  .streaktap-faq-marker,
+  .streaktap-faq-panel,
+  .streaktap-faq-answer {
+    transition: none;
+  }
+
+  .streaktap-faq-item.is-open .streaktap-faq-marker::after {
+    animation: none;
+  }
+}
+
 /* Shared tap/hover feedback for interactive text and controls. */
 .streaktap-tap {
   display: inline-flex;
