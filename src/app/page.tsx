@@ -7,6 +7,7 @@ import {
   Widgets,
   YearView,
   Philosophy,
+  Plans,
   FAQ,
   FinalCTA,
 } from "@/components/landing";
@@ -96,6 +97,18 @@ export default function Home() {
       >
         <Column fillWidth className="streaktap-prose">
           <Philosophy />
+        </Column>
+      </Column>
+
+      <Column
+        id="plans"
+        fillWidth
+        horizontal="center"
+        paddingX="24"
+        className="streaktap-section"
+      >
+        <Column fillWidth className="streaktap-wide">
+          <Plans />
         </Column>
       </Column>
 

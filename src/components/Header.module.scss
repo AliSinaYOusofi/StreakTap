@@ -12,6 +12,15 @@
     .position {
         top: auto;
         bottom: var(--static-space-24);
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: -16px 0 calc(-1 * var(--static-space-24));
+            background: linear-gradient(to bottom, transparent, var(--page-background) 28%);
+            pointer-events: none;
+            z-index: -1;
+        }
     }
 
     .mask {

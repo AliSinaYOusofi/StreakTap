@@ -33,7 +33,7 @@ export const FinalCTA = () => {
         <Column gap="16" horizontal="center" align="center">
           <AppStoreBadge />
           <Text onBackground="neutral-weak" align="center" variant="body-default-s">
-            No accounts. No ads. No noise.
+            {landing.downloadNote}
           </Text>
         </Column>
       </ScrollReveal>

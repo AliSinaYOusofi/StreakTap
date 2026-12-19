@@ -1,0 +1,50 @@
+.table {
+  width: 100%;
+  border-spacing: 0;
+  color: var(--neutral-on-background-strong);
+  font-size: clamp(0.875rem, 2vw, 1rem);
+  line-height: 1.5;
+
+  th, td {
+    padding: 1rem clamp(0.375rem, 1.5vw, 1rem);
+    text-align: center;
+  }
+
+  th:first-child {
+    padding-left: 0;
+    text-align: left;
+  }
+
+  td {
+    white-space: nowrap;
+  }
+
+  tbody th {
+    font-weight: 400;
+  }
+
+  tbody :is(th, td) {
+    border-top: 1px solid var(--neutral-alpha-weak);
+  }
+
+  tr > :last-child {
+    background: var(--neutral-alpha-weak);
+  }
+
+  thead th:last-child {
+    border-radius: 20px 20px 0 0;
+  }
+
+  tbody tr:last-child td:last-child {
+    border-radius: 0 0 20px 20px;
+  }
+
+  svg {
+    vertical-align: middle;
+    font-size: 1.125rem;
+  }
+}
+
+.minus {
+  color: var(--neutral-on-background-weak);
+}

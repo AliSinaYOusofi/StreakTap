@@ -20,18 +20,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
 );
 
 const P = ({ children }: { children: React.ReactNode }) => (
-  <Text variant="body-default-m" onBackground="neutral-weak" style={{ lineHeight: 1.7 }}>
-    {children}
-  </Text>
-);
-
-const Li = ({ children }: { children: React.ReactNode }) => (
-  <Text
-    as="li"
-    variant="body-default-m"
-    onBackground="neutral-weak"
-    style={{ lineHeight: 1.7, paddingLeft: "1em", listStyle: "disc" }}
-  >
+  <Text as="p" variant="body-default-m" onBackground="neutral-weak" style={{ lineHeight: 1.7 }}>
     {children}
   </Text>
 );
@@ -45,176 +34,116 @@ export default function Privacy() {
           <Heading as="h1" className="streaktap-display-m" onBackground="neutral-strong">
             Privacy Policy
           </Heading>
+          <P>Last updated December 19, 2026</P>
           <P>
-            This privacy policy applies to the StreakTap app (hereby referred to as
-            "Application") for mobile devices that was created by Ali Sina Yousofi (hereby
-            referred to as "Service Provider") as a Free service. This service is intended
-            for use "AS IS".
+            Ali Sina Yousofi provides StreakTap for iPhone. You can track habits for free
+            without creating a StreakTap account. Premium is available through a monthly
+            or yearly subscription or a one-time Lifetime purchase.
           </P>
         </Column>
 
-        <Section title="Information Collection and Use">
+        <Section title="Your habits and iCloud">
           <P>
-            The Application collects information when you download and use it. This
-            information may include:
-          </P>
-          <Column as="ul" gap="8" style={{ paddingLeft: "0.5rem" }}>
-            <Li>Your device's Internet Protocol address (e.g. IP address)</Li>
-            <Li>
-              The pages of the Application that you visit, the time and date of your
-              visit, the time spent on those pages
-            </Li>
-            <Li>The time spent on the Application</Li>
-            <Li>The operating system you use on your mobile device</Li>
-          </Column>
-          <P>
-            The Application does not gather precise information about the location of your
-            mobile device.
+            StreakTap stores your habits, schedules, reminders, check-ins, notes, and
+            tracking slots on your device. It uses these records to calculate streaks,
+            show reports, and suggest reminder days.
           </P>
           <P>
-            The Application does not use Artificial Intelligence (AI) technologies to
-            process your data or provide features.
+            When iCloud is available, StreakTap automatically syncs habit data and
+            tracking slots through your personal iCloud account. You can manage iCloud
+            access and storage in your device settings. StreakTap does not upload your
+            habit history to our servers or send it to RevenueCat.
           </P>
           <P>
-            The Service Provider may use the information you provided to contact you from
-            time to time to provide you with important information, required notices and
-            marketing promotions.
-          </P>
-          <P>
-            For a better experience, while using the Application, the Service Provider may
-            require you to provide us with certain personally identifiable information. The
-            information that the Service Provider requests will be retained by them and
-            used as described in this privacy policy.
+            Widgets and local notifications can display habit details on your screen.
+            You control which widgets to add and whether to allow notifications. If you
+            export a backup or share a milestone card, the app or person you choose
+            receives that copy.
           </P>
         </Section>
 
-        <Section title="Third Party Access">
+        <Section title="Purchases and Premium access">
           <P>
-            Only aggregated, anonymized data is periodically transmitted to external
-            services to aid the Service Provider in improving the Application and their
-            service. The Service Provider may share your information with third parties in
-            the ways that are described in this privacy statement.
-          </P>
-          <P>
-            Please note that the Application utilizes third-party services that have their
-            own Privacy Policy about handling data. Below are the links to the Privacy
-            Policy of the third-party service providers used by the Application:
-          </P>
-          <Column as="ul" gap="8" style={{ paddingLeft: "0.5rem" }}>
-            <Li>
-              <a
-                href="https://expo.dev/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                style={{ color: "inherit" }}
-              >
-                Expo
-              </a>
-            </Li>
-          </Column>
-          <P>
-            The Service Provider may disclose User Provided and Automatically Collected
-            Information:
-          </P>
-          <Column as="ul" gap="8" style={{ paddingLeft: "0.5rem" }}>
-            <Li>
-              as required by law, such as to comply with a subpoena, or similar legal
-              process;
-            </Li>
-            <Li>
-              when they believe in good faith that disclosure is necessary to protect
-              their rights, protect your safety or the safety of others, investigate
-              fraud, or respond to a government request;
-            </Li>
-            <Li>
-              with their trusted service providers who work on their behalf, do not have
-              an independent use of the information we disclose to them, and have agreed
-              to adhere to the rules set forth in this privacy statement.
-            </Li>
-          </Column>
-        </Section>
-
-        <Section title="Opt-Out Rights">
-          <P>
-            You can stop all collection of information by the Application easily by
-            uninstalling it. You may use the standard uninstall processes as may be
-            available as part of your mobile device or via the mobile application
-            marketplace or network.
-          </P>
-        </Section>
-
-        <Section title="Data Retention Policy">
-          <P>
-            The Service Provider will retain User Provided data for as long as you use
-            the Application and for a reasonable time thereafter. If you'd like them to
-            delete User Provided Data that you have provided via the Application, please
-            contact them at{" "}
-            <a href="mailto:senayousofiali@gmail.com" style={{ color: "inherit" }}>
-              senayousofiali@gmail.com
+            Apple processes App Store payments. StreakTap uses Apple’s StoreKit to
+            verify Lifetime purchases and stores purchase status on your device so
+            Premium can work offline. We do not receive your payment card details.
+            Read{" "}
+            <a href="https://www.apple.com/legal/privacy/en-ww/" style={{ color: "inherit" }}>
+              Apple’s Privacy Policy
             </a>{" "}
-            and they will respond in a reasonable time.
+            for details about the App Store and iCloud.
+          </P>
+          <P>
+            StreakTap uses RevenueCat to show subscription options, verify and restore
+            subscriptions, and understand purchase trends. The app may contact RevenueCat
+            to check access even if you haven’t made a purchase.
+          </P>
+          <P>
+            RevenueCat processes a randomly generated app user ID, purchase history,
+            transaction identifiers, subscription status, and technical details such as
+            app and operating system versions. It may infer your country from your IP
+            address. See{" "}
+            <a href="https://www.revenuecat.com/privacy" style={{ color: "inherit" }}>
+              RevenueCat’s Privacy Policy
+            </a>{" "}
+            and its{" "}
+            <a
+              href="https://www.revenuecat.com/docs/platform-resources/apple-platform-resources/apple-app-privacy"
+              style={{ color: "inherit" }}
+            >
+              App Store privacy disclosures
+            </a>.
           </P>
         </Section>
 
-        <Section title="Children">
+        <Section title="Support and sharing">
           <P>
-            The Service Provider does not use the Application to knowingly solicit data
-            from or market to children under the age of 13.
+            If you email us, we use your email address and the information you send to
+            respond and troubleshoot your request. Please leave out any private habit
+            details you don’t want to share.
           </P>
           <P>
-            The Application does not address anyone under the age of 13. The Service
-            Provider does not knowingly collect personally identifiable information from
-            children under 13 years of age. In the case the Service Provider discovers
-            that a child under 13 has provided personal information, the Service Provider
-            will immediately delete this from their servers. If you are a parent or
-            guardian and you are aware that your child has provided us with personal
-            information, please contact the Service Provider (
+            We don’t sell your data or use it for advertising. We may disclose
+            information when required by law or when necessary to investigate fraud
+            or protect people’s rights and safety.
+          </P>
+        </Section>
+
+        <Section title="Retention and deletion">
+          <P>
+            You can permanently delete habits in the app. Deletions sync through
+            iCloud when connected. Deleting the app removes its local habit database,
+            but copies in iCloud and exported files may remain. Manage those copies
+            separately in iCloud settings or wherever you saved them.
+          </P>
+          <P>
+            Deleting the app does not cancel a subscription or erase purchase records.
+            Apple and RevenueCat may retain transaction information to verify and
+            restore purchases, prevent fraud, and meet legal obligations. We retain
+            support correspondence as needed to handle your request and meet legal
+            obligations.
+          </P>
+        </Section>
+
+        <Section title="Children’s privacy">
+          <P>
+            StreakTap is not directed to children under 13. We do not knowingly collect
+            personal information from children under 13. If you believe a child has
+            shared personal information with us, please contact us so we can investigate
+            and delete it.
+          </P>
+        </Section>
+
+        <Section title="Changes and contact">
+          <P>
+            We’ll post changes to this policy here and update the date above. For
+            questions or requests to access, correct, or delete information we hold,
+            email{" "}
             <a href="mailto:senayousofiali@gmail.com" style={{ color: "inherit" }}>
               senayousofiali@gmail.com
-            </a>
-            ) so that they will be able to take the necessary actions.
+            </a>.
           </P>
         </Section>
-
-        <Section title="Security">
-          <P>
-            The Service Provider is concerned about safeguarding the confidentiality of
-            your information. The Service Provider provides physical, electronic, and
-            procedural safeguards to protect information the Service Provider processes
-            and maintains.
-          </P>
-        </Section>
-
-        <Section title="Changes">
-          <P>
-            This Privacy Policy may be updated from time to time for any reason. The
-            Service Provider will notify you of any changes to the Privacy Policy by
-            updating this page with the new Privacy Policy. You are advised to consult
-            this Privacy Policy regularly for any changes, as continued use is deemed
-            approval of all changes.
-          </P>
-          <P>This privacy policy is effective as of 2026-05-22.</P>
-        </Section>
-
-        <Section title="Your Consent">
-          <P>
-            By using the Application, you are consenting to the processing of your
-            information as set forth in this Privacy Policy now and as amended by us.
-          </P>
-        </Section>
-
-        <Section title="Contact Us">
-          <P>
-            If you have any questions regarding privacy while using the Application, or
-            have questions about the practices, please contact the Service Provider via
-            email at{" "}
-            <a href="mailto:senayousofiali@gmail.com" style={{ color: "inherit" }}>
-              senayousofiali@gmail.com
-            </a>
-            .
-          </P>
-        </Section>
-
       </Column>
     </Column>
   );

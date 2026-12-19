@@ -5,13 +5,18 @@ Built on [Once UI / magic-portfolio](https://github.com/once-ui-system/magic-por
 
 ---
 
+## Screenshots
+
+The six screenshots in `public/images/` use the 1320 × 2868 originals without
+App Store headlines or frames. The site adds the phone edges and fade in CSS.
+Update the paths and captions in `src/resources/content.tsx` when changing the set.
+
 ## Assets you still need to provide
 
 Search for these placeholders in the codebase and replace them:
 
 | Placeholder | File to drop in | Description |
 |---|---|---|
-| `/public/images/hero-phone.png` | `public/images/hero-phone.png` | Main hero screenshot of the StreakTap home screen. Recommended: 304×640px or any 9:19 portrait crop. |
 | `/public/og.png` | `public/og.png` | Open Graph image, 1200×630px. Pure white background, large dark "StreakTap" wordmark, tagline below. |
 | `/public/favicon.ico` | `public/favicon.ico` | Replace the current template favicon. |
 | `/public/favicon.svg` | `public/favicon.svg` | SVG favicon (monogram `S` or `ST` on white). |
@@ -66,7 +71,7 @@ pnpm build    # production build
 
 ## Things you may want to do before launch
 
-- [ ] Drop in `hero-phone.png`, `og.png`, `favicon.ico`, `favicon.svg`
+- [ ] Drop in `og.png`, `favicon.ico`, `favicon.svg`
 - [ ] Update App Store URL once app is approved
 - [ ] Update `baseURL` in `src/resources/once-ui.config.ts` to your real domain
 - [ ] Replace placeholder copy in `/privacy` and `/terms`
