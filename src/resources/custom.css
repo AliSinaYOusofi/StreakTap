@@ -74,6 +74,11 @@
   max-width: 720px;
 }
 
+.streaktap-prose p a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .streaktap-wide {
   max-width: 1100px;
 }
@@ -136,14 +141,28 @@
 .streaktap-hero-phone {
   position: relative;
   width: min(400px, 84vw);
-  aspect-ratio: 20 / 23;
+  aspect-ratio: 20 / 27;
   margin-top: clamp(48px, 7vw, 88px);
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
-  mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 98%);
+  mask-image: linear-gradient(to bottom, black 70%, transparent 98%);
+}
+
+/* The original screenshots have no device bezel. Keep its curvature proportional
+   to the screen, including when the phone scales down on mobile. */
+.streaktap-hero-phone img,
+.streaktap-widgets-frame img,
+.streaktap-yearview-phone img {
+  box-sizing: border-box;
+  border: 6px solid var(--static-black);
+  border-radius: 15.5% / 7.2%;
+  background: var(--static-black);
+  outline: 1px solid var(--neutral-on-background-weak);
+  outline-offset: -1px;
 }
 
 .streaktap-hero-phone img {
+  border-width: 8px;
   position: relative;
   width: 100%;
   height: auto;
@@ -199,15 +218,14 @@
   background: var(--page-background);
 }
 
-/* Crop the tall screenshots so the legend row dissolves into the panel edge;
-   the pill labels above each phone carry that information instead. */
+/* Fade the lower part of each screenshot into the panel edge. */
 .streaktap-yearview-phone {
   position: relative;
   width: min(280px, 74vw);
-  aspect-ratio: 27 / 47;
+  aspect-ratio: 27 / 57;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
-  mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 86%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 86%, transparent 100%);
   transition: transform 400ms ease;
 }
 

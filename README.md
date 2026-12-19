@@ -12,9 +12,9 @@ No accounts, no ads, no noise.
 [**Download on the App Store**](https://apps.apple.com/app/streaktap/id6769443048) · [**streak-tap.vercel.app**](https://streak-tap.vercel.app/)
 
 ![Platform](https://img.shields.io/badge/platform-iOS-black)
-![Price](https://img.shields.io/badge/price-free-black)
+![Price](https://img.shields.io/badge/price-free%20with%20optional%20Premium-black)
 ![Accounts](https://img.shields.io/badge/accounts-none-black)
-![Your data](https://img.shields.io/badge/data-on--device-black)
+![Your data](https://img.shields.io/badge/data-device%20and%20iCloud-black)
 
 </div>
 
@@ -23,7 +23,7 @@ No accounts, no ads, no noise.
 ## The app
 
 <p align="center">
-  <img src="public/images/hero-phone.png" alt="StreakTap home screen — habit cards with streak counts and a year of daily dots" width="260" />
+  <img src="public/images/today.png" alt="StreakTap Today screen with a reading streak and a water tracking goal" width="260" />
 </p>
 
 Every habit is a card. Did the thing today? Tap it. The dot fills, the streak grows.
@@ -31,24 +31,24 @@ That's the whole interaction — days become weeks, weeks become months.
 
 ## A year, at a glance
 
-See every habit's whole year in one screen — switch between a month view and a dot view.
+See your whole year in one grid, or compare your check-ins month by month.
 
 <p align="center">
-  <img src="public/images/a-habits-full-year-view-by-month.png" alt="Month view — a full year, grouped by month" width="240" />
+  <img src="public/images/year-calendar.png" alt="Year calendar showing daily check-ins, missed days, and grace days" width="240" />
   &nbsp;&nbsp;
-  <img src="public/images/habits-full-year-dot-view.png" alt="Dot view — one dot per day, all year" width="240" />
+  <img src="public/images/year-by-month.png" alt="Twelve monthly grids with purple tiles marking days you checked in" width="240" />
 </p>
 
-## On your home screen. Not just in the app.
+## Habits on your Home Screen.
 
-Add a StreakTap widget and see today's habits without opening anything.
+See today’s habits and your weekly progress at a glance. With Premium, you can check in right from a widget.
 
 <p align="center">
-  <img src="public/images/widget-1.png" alt="Small widget — today's streaks at a glance" width="220" />
+  <img src="public/images/daily-widgets.png" alt="Dark Home Screen widgets showing today’s habits and a bedtime streak" width="220" />
   &nbsp;&nbsp;
-  <img src="public/images/widget-2.png" alt="Medium widget — multiple habits in one view" width="220" />
+  <img src="public/images/home-screen-widgets.png" alt="Weekly check-ins and individual habit streaks on the Home Screen" width="220" />
   &nbsp;&nbsp;
-  <img src="public/images/widget-3.png" alt="Large widget — full list with streak counts" width="220" />
+  <img src="public/images/light-widgets.png" alt="Light Home Screen widgets showing a daily checklist and a four-month streak grid" width="220" />
 </p>
 
 ## What it does — and refuses to do
@@ -56,8 +56,8 @@ Add a StreakTap widget and see today's habits without opening anything.
 | ✓ StreakTap does | ✗ StreakTap doesn't |
 | --- | --- |
 | Track daily habits with a single tap | Send push notifications you don't want |
-| Show current and best streaks | Sell or share your data |
-| Work offline — your data stays on your device | Ask you to sign up for an account |
+| Show current and best streaks | Sell your habit data |
+| Check in offline | Ask you to sign up for an account |
 | Support daily, weekly, and "X times per week" habits | Show ads |
 | Let you skip a day without breaking the streak (when you mean to) | Add streak-shaming or guilt mechanics |
 | Reorder with a long-press and drag | Try to be a social network |
@@ -66,7 +66,7 @@ Add a StreakTap widget and see today's habits without opening anything.
 
 1. **Add a habit.** Name it. Pick a color if you want. Done.
 2. **Tap once a day.** When you do the thing, tap the card. That's the whole interaction.
-3. **Watch the streak grow.** Days become weeks. Weeks become months. No charts, no badges, no nudging.
+3. **Watch the streak grow.** See your streak grow with each check-in. Look back at a week, a month, or a whole year.
 
 ## Principles
 
@@ -77,8 +77,8 @@ possible thing that works — a daily tap — and refused to add anything that g
 
 ## FAQ
 
-- **Is it free?** Yes.
-- **Where is my data stored?** On your device. There is no account and no cloud sync.
+- **Is it free?** Track up to five habits for free. Premium offers unlimited tracking with a monthly or yearly subscription or a one-time Lifetime purchase.
+- **Where is my data stored?** On your device, with automatic sync through your personal iCloud when available.
 - **Can I export my data?** Yes, from the settings screen.
 - **What if I miss a day?** Mark it as a planned skip to protect your streak. If you just miss it, the streak resets — we don't punish you about it.
 - **Do you send notifications?** Only if you ask for them. Off by default.

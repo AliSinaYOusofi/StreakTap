@@ -42,8 +42,8 @@ export const Widgets = () => {
               <Image
                 src={widget.image}
                 alt={widget.caption}
-                width={1350}
-                height={2760}
+                width={1320}
+                height={2868}
                 sizes="(max-width: 768px) 74vw, 300px"
               />
             </div>

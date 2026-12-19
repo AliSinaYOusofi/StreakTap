@@ -48,14 +48,19 @@ export const Hero = () => {
         </RevealFx>
 
         <RevealFx translateY="8" delay={0.25} horizontal="center" paddingTop="16">
-          <Row gap="24" vertical="center" horizontal="center" wrap>
-            <AppStoreBadge />
-            <SmartLink href="#how-it-works" className="streaktap-tap">
-              <Text variant="body-default-m" onBackground="neutral-weak">
-                See how it works ↓
-              </Text>
-            </SmartLink>
-          </Row>
+          <Column gap="16" horizontal="center">
+            <Row gap="24" vertical="center" horizontal="center" wrap>
+              <AppStoreBadge />
+              <SmartLink href="#how-it-works" className="streaktap-tap">
+                <Text variant="body-default-m" onBackground="neutral-weak">
+                  See how it works ↓
+                </Text>
+              </SmartLink>
+            </Row>
+            <Text onBackground="neutral-weak" variant="body-default-s">
+              {landing.downloadNote}
+            </Text>
+          </Column>
         </RevealFx>
       </Column>
 
@@ -64,9 +69,9 @@ export const Hero = () => {
           <div className="streaktap-hero-glow" aria-hidden="true" />
           <Image
             src={landing.heroImage}
-            alt="StreakTap home screen showing habit cards with streak counts and a year of daily dots"
-            width={1350}
-            height={2760}
+            alt="StreakTap Today screen with a reading streak and a water tracking goal"
+            width={1320}
+            height={2868}
             priority
             sizes="(max-width: 640px) 84vw, 400px"
           />

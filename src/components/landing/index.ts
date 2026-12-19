@@ -9,3 +9,4 @@ export { YearView } from "./YearView";
 export { Philosophy } from "./Philosophy";
 export { FAQ } from "./FAQ";
 export { FinalCTA } from "./FinalCTA";
+export { Plans } from "./Plans";
